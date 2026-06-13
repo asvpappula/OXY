@@ -1,0 +1,219 @@
+@import 'tailwindcss';
+
+/* =============================================================================
+   OXY HAIR SALON & GALLERY — DESIGN TOKENS  ·  DARK GALLERY DIRECTION
+   -----------------------------------------------------------------------------
+   "Hair is art. We are the gallery." A dark, contemporary-gallery shell where
+   vivid color and artwork glow against black — the way they do under gallery
+   lights. Crimson carries the drama; Electric Lilac is the vivid creative-color
+   pop that ties back to OXY's REAL brand DNA (their site's theme color is a
+   plum/mauve #6a5566; their signature work is purple/turquoise hair).
+
+   Palette anchored on the client's reference:
+     noir #050505 · charcoal #141414 · graphite #242424 · concrete #B8B0A7
+     off-white #F3F1ED · crimson #C92B3B (+#8E1F2F) · lilac #C9A8E8
+     birch #C9A57E · olive #5F6F45
+   See docs/design-system.md for usage rules.
+   ========================================================================== */
+
+@theme {
+  /* ---- Grounds (dark) ------------------------------------------------------ */
+  --color-noir: #050505; /* page background                            */
+  --color-charcoal: #141414; /* alternating sections, dark panels         */
+  --color-graphite: #242424; /* cards, inner surfaces                     */
+  --color-graphite-hi: #2f2f2f; /* card hover / raised edge                  */
+
+  /* ---- Text ----------------------------------------------------------------- */
+  --color-bone: #f3f1ed; /* primary text — warm off-white             */
+  --color-ash: #b8b0a7; /* concrete-gray secondary text (≈8:1 on noir)*/
+  --color-ash-dim: #8a847c; /* tertiary / meta text                      */
+
+  /* ---- Crimson (primary accent — action + emphasis) ------------------------- */
+  --color-crimson: #c92b3b; /* buttons, emphasis words, underlines       */
+  --color-crimson-deep: #8e1f2f; /* hover / pressed                           */
+  --color-crimson-soft: #e0574f; /* lighter crimson for text on dark (≈5:1)   */
+
+  /* ---- Vivid pop (creative color — ties to real plum/purple brand) ---------- */
+  --color-lilac: #c9a8e8; /* vivid creative-color marker, focus ring   */
+  --color-lilac-dim: #a98fc7; /* lilac, muted                              */
+
+  /* ---- Organic accents (from the salon interior: wood + plants) ------------- */
+  --color-birch: #c9a57e; /* warm wood — numerals, fine rules          */
+  --color-olive: #5f6f45; /* botanical green — sparing organic accent  */
+
+  /* ---- Hairlines (on dark) -------------------------------------------------- */
+  --color-line: rgba(243, 241, 237, 0.12);
+  --color-line-strong: rgba(243, 241, 237, 0.22);
+
+  /* ---- Feedback ------------------------------------------------------------- */
+  --color-error: #f0868f; /* form errors, readable on dark             */
+
+  /* ---- Typography -------------------------------------------------------------
+     Anton = heavy condensed poster display (the big statements).
+     Bodoni Moda = elegant didone, used sparingly for refinement.
+     Hanken Grotesk = body + UI. League Spartan = the real OXY wordmark font. */
+  --font-poster: 'Anton', 'Archivo Black', 'Arial Narrow', Impact, sans-serif;
+  --font-display: 'Bodoni Moda', Didot, 'Bodoni MT', Georgia, serif;
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --font-brand: 'League Spartan', 'Hanken Grotesk', ui-sans-serif, sans-serif;
+
+  /* ---- Shape (gallery = square; 2px takes the raw edge off) ------------------ */
+  --radius-frame: 2px;
+  --radius-soft: 4px;
+
+  /* ---- Depth (deep shadow on dark; hover lift only) ------------------------- */
+  --shadow-lift: 0 18px 44px -22px rgba(0, 0, 0, 0.85);
+
+  /* ---- Motion --------------------------------------------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =============================================================================
+   BASE LAYER
+   ========================================================================== */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-noir);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17px editorial body */
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-bone);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Distinctive, accessible keyboard focus — lilac ring glows on noir. */
+  :focus-visible {
+    outline: 2px solid var(--color-lilac);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-crimson);
+    color: var(--color-bone);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* =============================================================================
+   COMPONENT PRIMITIVES — gallery motifs, shared across pages
+   ========================================================================== */
+@layer components {
+  /* Editorial container */
+  .container-edit {
+    margin-inline: auto;
+    max-width: 75rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-edit {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-edit {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Eyebrow / kicker — League Spartan tracked caps in crimson */
+  .eyebrow {
+    font-family: var(--font-brand);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-crimson);
+  }
+
+  /* Gallery placard caption line — concrete-gray caps */
+  .placard {
+    font-family: var(--font-brand);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
+
+  /* Poster headline helper — heavy condensed, tight */
+  .poster {
+    font-family: var(--font-poster);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+  }
+
+  /* Mat frame for artwork/image slots (graphite on dark) */
+  .mat {
+    background: var(--color-graphite);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-frame);
+    padding: 0.6rem;
+  }
+
+  /* Oversized decorative numeral (aria-hidden in markup) — birch ghost */
+  .exhibit-no {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-birch);
+    opacity: 0.55;
+    line-height: 1;
+  }
+
+  /* Editorial link — crimson, underline grows on hover */
+  .link-edit {
+    color: var(--color-crimson-soft);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 180ms var(--ease-out-soft);
+  }
+  .link-edit:hover {
+    text-decoration-color: currentColor;
+  }
+}
